@@ -19,7 +19,7 @@ declare(strict_types=1);
                     </div>
                     <div>
                         <label for="mhsNama">Nama Lengkap *</label>
-                        <input type="text" id="mhsNama" name="nama_lengkap" placeholder="Nama sesuai KTP/Ijazah" required>
+                        <input type="text" id="mhsNama" name="nama_lengkap" placeholder="Nama lengkap sesuai KTP" required>
                     </div>
                     <div>
                         <label for="mhsEmail">Email *</label>
@@ -69,13 +69,13 @@ declare(strict_types=1);
                     </div>
                     <div class="full-width">
                         <label for="mhsAlamat">Alamat Domisili</label>
-                        <textarea id="mhsAlamat" name="alamat" rows="2" placeholder="Alamat lengkap saat ini"></textarea>
+                        <textarea id="mhsAlamat" name="alamat" rows="2" placeholder="Alamat tempat tinggal sekarang"></textarea>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-close-modal="formModal">Batal</button>
-                <button type="submit" class="btn btn-primary" id="saveMhsBtn">Simpan Data</button>
+                <button type="submit" class="btn btn-primary" id="saveMhsBtn">Simpan</button>
             </div>
         </form>
     </div>
@@ -104,12 +104,12 @@ declare(strict_types=1);
         </div>
         <div class="modal-body">
             <p id="deleteConfirmText" style="margin: 0; font-size: 14px; color: var(--slate-700);">
-                Apakah Anda yakin ingin menghapus data mahasiswa ini?
+                Yakin ingin menghapus data mahasiswa ini?
             </p>
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-close-modal="deleteModal">Batal</button>
-            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Ya, Hapus</button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Hapus</button>
         </div>
     </div>
 </div>

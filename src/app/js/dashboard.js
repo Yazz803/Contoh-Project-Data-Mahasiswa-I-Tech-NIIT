@@ -260,7 +260,7 @@
 
     function renderTable(rows, pagination) {
         if (!Array.isArray(rows) || rows.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Tidak ada data mahasiswa yang sesuai dengan filter.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Tidak ada data yang cocok dengan pencarian atau filter ini.</td></tr>';
         } else {
             tbody.innerHTML = rows.map((row) => `
                 <tr>
@@ -308,8 +308,8 @@
         state.page = page;
 
         paginationInfo.textContent = total === 0
-            ? 'Menampilkan 0 data'
-            : `Menampilkan ${rows.length} dari ${total} data mahasiswa`;
+            ? 'Belum ada data'
+            : `Menampilkan ${rows.length} dari ${total} mahasiswa`;
         pageIndicator.textContent = `Halaman ${page} dari ${totalPages}`;
         prevPageBtn.disabled = page <= 1;
         nextPageBtn.disabled = page >= totalPages;
@@ -337,7 +337,7 @@
             renderAngkatanOptions(json.angkatan_options);
             renderTable(json.data, json.pagination);
         } catch (err) {
-            showToast('Terjadi gangguan jaringan saat memuat data.', 'error');
+            showToast('Koneksi bermasalah. Gagal memuat data mahasiswa.', 'error');
         }
     }
 
@@ -417,7 +417,7 @@
     function openDeleteModal(id, nama) {
         state.deleteTargetId = id;
         document.getElementById('deleteConfirmText').textContent =
-            `Apakah Anda yakin ingin menghapus data mahasiswa "${nama}"? Tindakan ini tidak dapat dibatalkan.`;
+            `Hapus data "${nama}"? Data yang sudah dihapus tidak bisa dikembalikan.`;
         openModal('deleteModal');
     }
 
@@ -599,7 +599,7 @@
             showToast(json.message || 'Data berhasil disimpan.', 'success');
             loadMahasiswa();
         } catch (err) {
-            formErrorBox.textContent = 'Terjadi kesalahan jaringan saat menyimpan data.';
+            formErrorBox.textContent = 'Koneksi bermasalah. Data belum tersimpan.';
             formErrorBox.style.display = 'block';
         } finally {
             saveMhsBtn.disabled = false;
@@ -629,7 +629,7 @@
             showToast(json.message || 'Data mahasiswa dihapus.', 'success');
             loadMahasiswa();
         } catch (err) {
-            showToast('Terjadi kesalahan jaringan saat menghapus data.', 'error');
+            showToast('Koneksi bermasalah. Data belum terhapus.', 'error');
         } finally {
             state.deleteTargetId = null;
         }

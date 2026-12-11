@@ -28,9 +28,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo instanceof PDO) {
     $password = (string) ($_POST['password'] ?? '');
 
     if (!verifyCsrfToken(is_string($csrf) ? $csrf : null)) {
-        $errorMsg = 'Sesi formulir tidak valid. Silakan muat ulang halaman dan coba lagi.';
+        $errorMsg = 'Sesi sudah berakhir. Muat ulang halaman lalu coba masuk lagi.';
     } elseif ($identity === '' || $password === '') {
-        $errorMsg = 'Username/email dan password wajib diisi.';
+        $errorMsg = 'Isi username atau email serta password terlebih dahulu.';
     } else {
         $stmt = $pdo->prepare(
             'SELECT id, nama_lengkap, username, email, password_hash, role
@@ -85,13 +85,13 @@ $csrfToken = getCsrfToken();
             </div>
             <h1>Portal Administrasi<br>Data Mahasiswa</h1>
             <p class="brand-desc">
-                Sistem pengelolaan data induk mahasiswa Sekolah Tinggi Teknologi Informasi NIIT (I-Tech)
-                untuk program studi S1 Teknik Informatika dan S1 Sistem Informasi.
+                Tempat pengelolaan data mahasiswa STTI NIIT I-Tech untuk program studi
+                S1 Teknik Informatika dan S1 Sistem Informasi.
             </p>
             <ul class="brand-highlights">
-                <li>Manajemen profil &amp; status akademik mahasiswa terpusat</li>
-                <li>Pencarian, filter prodi/peminatan, dan pelaporan data</li>
-                <li>Akses khusus administrator terverifikasi</li>
+                <li>Kelola profil dan status akademik mahasiswa dalam satu tempat</li>
+                <li>Cari, saring berdasarkan prodi atau peminatan, lalu ekspor ke CSV</li>
+                <li>Hanya dapat diakses oleh staf admin terdaftar</li>
             </ul>
             <footer class="brand-footer">
                 <p>Jl. Asem 2 No. 22, Cipete, Cilandak, Jakarta Selatan</p>
@@ -102,9 +102,9 @@ $csrfToken = getCsrfToken();
         <section class="login-form-panel" aria-label="Formulir Login Admin">
             <div class="login-card">
                 <div class="login-card-header">
-                    <span class="login-pill">Akses Khusus Admin</span>
+                    <span class="login-pill">Portal Admin</span>
                     <h2>Masuk ke Dashboard</h2>
-                    <p>Gunakan akun administrator I-Tech NIIT Anda.</p>
+                    <p>Silakan masuk menggunakan akun admin I-Tech Anda.</p>
                 </div>
 
                 <?php if ($errorMsg !== ''): ?>
@@ -156,7 +156,7 @@ $csrfToken = getCsrfToken();
                 </form>
 
                 <div class="login-hint">
-                    <strong>Akun Demo Awal:</strong> Username <code>admin</code> (atau <code>admin@i-tech.ac.id</code>) &bull; Password <code>AdminItech2026!</code>
+                    Akun demo: username <code>admin</code> (atau <code>admin@i-tech.ac.id</code>), password <code>AdminItech2026!</code>
                 </div>
             </div>
         </section>

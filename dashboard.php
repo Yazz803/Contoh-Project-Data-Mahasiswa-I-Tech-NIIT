@@ -61,8 +61,8 @@ $avatarInitial = strtoupper(mb_substr($adminProfile['nama_lengkap'], 0, 1));
                 <!-- Banner Sambutan Operasional -->
                 <section class="welcome-banner" aria-label="Sambutan Admin">
                     <div>
-                        <h2 class="welcome-title">Selamat datang, <?php echo htmlspecialchars($adminProfile['nama_lengkap'], ENT_QUOTES, 'UTF-8'); ?>!</h2>
-                        <p class="welcome-subtitle">Kelola data induk mahasiswa S1 Teknik Informatika dan S1 Sistem Informasi STTI NIIT I-Tech secara terpusat.</p>
+                        <h2 class="welcome-title">Halo, <?php echo htmlspecialchars($adminProfile['nama_lengkap'], ENT_QUOTES, 'UTF-8'); ?></h2>
+                        <p class="welcome-subtitle">Berikut ringkasan data mahasiswa S1 Teknik Informatika dan S1 Sistem Informasi.</p>
                     </div>
                     <div class="welcome-badge">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -90,7 +90,7 @@ $avatarInitial = strtoupper(mb_substr($adminProfile['nama_lengkap'], 0, 1));
                                 </svg>
                             </div>
                         </div>
-                        <div class="stat-note">Seluruh data terdaftar</div>
+                        <div class="stat-note">Semua mahasiswa tercatat</div>
                     </article>
                     <article class="stat-card stat-card--mint">
                         <div class="stat-head">
@@ -105,7 +105,7 @@ $avatarInitial = strtoupper(mb_substr($adminProfile['nama_lengkap'], 0, 1));
                                 </svg>
                             </div>
                         </div>
-                        <div class="stat-note">Mengikuti perkuliahan</div>
+                        <div class="stat-note">Sedang aktif kuliah</div>
                     </article>
                     <article class="stat-card stat-card--amber">
                         <div class="stat-head">
@@ -120,7 +120,7 @@ $avatarInitial = strtoupper(mb_substr($adminProfile['nama_lengkap'], 0, 1));
                                 </svg>
                             </div>
                         </div>
-                        <div class="stat-note">Sedang cuti akademik</div>
+                        <div class="stat-note">Sedang mengambil cuti</div>
                     </article>
                     <article class="stat-card stat-card--lavender">
                         <div class="stat-head">
@@ -135,7 +135,7 @@ $avatarInitial = strtoupper(mb_substr($adminProfile['nama_lengkap'], 0, 1));
                                 </svg>
                             </div>
                         </div>
-                        <div class="stat-note">Telah menyelesaikan studi</div>
+                        <div class="stat-note">Sudah lulus</div>
                     </article>
                 </section>
 
@@ -144,7 +144,7 @@ $avatarInitial = strtoupper(mb_substr($adminProfile['nama_lengkap'], 0, 1));
                     <article class="panel-card chart-card">
                         <div class="chart-card-head">
                             <h2 class="panel-title">Sebaran Program Studi</h2>
-                            <span class="chart-subtitle">Persentase per Prodi</span>
+                            <span class="chart-subtitle">Perbandingan prodi</span>
                         </div>
                         <div class="chart-canvas-wrap chart-canvas-wrap--doughnut">
                             <canvas id="prodiChart" aria-label="Grafik Sebaran Program Studi"></canvas>
@@ -166,7 +166,7 @@ $avatarInitial = strtoupper(mb_substr($adminProfile['nama_lengkap'], 0, 1));
                     <article class="panel-card chart-card">
                         <div class="chart-card-head">
                             <h2 class="panel-title">Sebaran Jenis Kelas</h2>
-                            <span class="chart-subtitle">Perbandingan Jumlah Mahasiswa</span>
+                            <span class="chart-subtitle">Reguler/Hybrid vs Karyawan</span>
                         </div>
                         <div class="chart-canvas-wrap">
                             <canvas id="kelasChart" aria-label="Grafik Sebaran Jenis Kelas"></canvas>
@@ -310,14 +310,14 @@ $avatarInitial = strtoupper(mb_substr($adminProfile['nama_lengkap'], 0, 1));
                             </thead>
                             <tbody id="mahasiswaTableBody">
                                 <tr>
-                                    <td colspan="7" class="empty-state">Memuat data mahasiswa...</td>
+                                    <td colspan="7" class="empty-state">Sedang memuat data...</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
                     <div class="table-footer">
-                        <div id="paginationInfo">Menampilkan 0 data</div>
+                        <div id="paginationInfo">Belum ada data</div>
                         <div class="pagination-controls">
                             <button type="button" class="btn btn-secondary btn-sm" id="prevPageBtn" disabled>Sebelumnya</button>
                             <span id="pageIndicator">Halaman 1 dari 1</span>
